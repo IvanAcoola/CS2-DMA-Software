@@ -32,6 +32,7 @@ std::string readFile(const std::string& path) {
 
 void main(HMODULE module) {
 	std::cout << " -- Software coded by github.com/IvanAcoola -- " << std::endl << std::endl;
+	std::cout << " > enjoy it < " << std::endl << std::endl;
 
 	std::cout << "[ DMA ] Starting..." << std::endl;
 	settingsJson.LoadSettings();
