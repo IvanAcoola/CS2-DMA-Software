@@ -39,6 +39,12 @@ void Cheats::Run()
 			Menu();
 
 		static std::map<DWORD64, Render::HealthBar> HealthBarMap;
+		struct BoxSample {
+			ImVec4 rect{};
+			std::chrono::steady_clock::time_point time{};
+			bool initialized = false;
+		};
+		static std::map<DWORD64, BoxSample> smoothedBoxes;
 
 		float DistanceToSight = 0;
 		float MaxAimDistance = 100000;
@@ -55,9 +61,14 @@ void Cheats::Run()
 		if (MenuConfig::ShowRadar)
 			Radar.UpdateMap(mapname);
 
-		for (int i = 0; i < EntityList.size(); i++)
+		const auto entities = GetEntityListSnapshot();
+		for (int i = 0; i < entities.size(); i++)
 		{
-			CEntity Entity = EntityList[i];
+			CEntity Entity = entities[i];
+			// Bone world positions are sampled asynchronously. Project them with
+			// the current coherent view matrix for this render frame.
+			for (auto& bone : Entity.Pawn.BoneData.BonePosList)
+				bone.IsVisible = gGame.View.WorldToScreen(bone.Pos, bone.ScreenPos);
 
 			if (Entity.Pawn.Health <= 0) {
 				continue;
@@ -138,6 +149,32 @@ void Cheats::Run()
 			default:
 				break;
 			}
+
+			// Smooth small per-sample position jumps while keeping the filter
+			// time-based so its feel does not depend on the render frame rate.
+			auto& boxSample = smoothedBoxes[Entity.Controller.Address];
+			auto boxNow = std::chrono::steady_clock::now();
+			if (!boxSample.initialized) {
+				boxSample.rect = Rect;
+				boxSample.initialized = true;
+			}
+			else {
+				float elapsedMs = std::chrono::duration<float, std::milli>(boxNow - boxSample.time).count();
+				float centerDx = (Rect.x + Rect.z * 0.5f) - (boxSample.rect.x + boxSample.rect.z * 0.5f);
+				float centerDy = (Rect.y + Rect.w * 0.5f) - (boxSample.rect.y + boxSample.rect.w * 0.5f);
+				if (centerDx * centerDx + centerDy * centerDy > 200.0f * 200.0f || elapsedMs > 250.0f) {
+					boxSample.rect = Rect;
+				}
+				else {
+					float alpha = elapsedMs / (20.0f + elapsedMs);
+					boxSample.rect.x += (Rect.x - boxSample.rect.x) * alpha;
+					boxSample.rect.y += (Rect.y - boxSample.rect.y) * alpha;
+					boxSample.rect.z += (Rect.z - boxSample.rect.z) * alpha;
+					boxSample.rect.w += (Rect.w - boxSample.rect.w) * alpha;
+				}
+			}
+			boxSample.time = boxNow;
+			Rect = boxSample.rect;
 
 			if (MenuConfig::ShowLineToEnemy)
 				Render::LineToEnemy(Rect, MenuConfig::LineToEnemyColor, 1.2);

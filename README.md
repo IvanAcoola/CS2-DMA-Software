@@ -1,115 +1,128 @@
-# CS2 DMA Cheat
+# CS2 DMA Software
 
-Open source CS2 DMA Software. I m the author of most popular open source dma cheat (now its fork has 160+ stars.). Its 2.0 version with all fixed bugs, new features, all types of kmbox support.
+[![C++23](https://img.shields.io/badge/C%2B%2B-23-00599C?logo=c%2B%2B&logoColor=white)](https://en.cppreference.com/w/cpp/23)
+[![Visual Studio 2026](https://img.shields.io/badge/Visual%20Studio-2026-5C2D91?logo=visualstudio&logoColor=white)](https://visualstudio.microsoft.com/)
+[![Platform](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)](https://www.microsoft.com/windows)
+[![Build](https://img.shields.io/badge/build-Release%20x64-brightgreen)](#building-from-source)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-In ReadMe you can find full installation & build guide. If you have any questions - you can ask them in contacts.
+Open-source DMA software for CS2. Version 2.0 includes bug fixes, additional features, and support for multiple KmBox device types.
 
-![C++](https://img.shields.io/badge/C%2B%2B-23-blue.svg)
-![Visual Studio](https://img.shields.io/badge/IDE-Visual%20Studio-5C2D91?logo=visual-studio&logoColor=white)
-![Ready to build](https://img.shields.io/badge/status-ready--to--build-brightgreen)
+This README covers installation, building, configuration, and the included features. For questions, use the contacts at the end of this page.
 
-## ⚡ Installation
+## Contents
 
-Firstly you need to download exe / build it from sources.
+- [Installation](#installation)
+- [Building from source](#building-from-source)
+- [Configuration](#configuration)
+- [Features](#features)
+- [Screenshot](#screenshot)
+- [FAQ](#faq)
+- [Contacts](#contacts)
+- [Credits](#credits)
 
-You need to put files in same 
+## Installation
 
-- exe
-- [offsets.json](https://github.com/a2x/cs2-dumper/blob/main/output/offsets.json)
-- [client.dll.json](https://github.com/a2x/cs2-dumper/blob/main/output/client_dll.json)
-- config
-- FTD3XX.dll
-- leechcore.dll
-- vmm.dll
+Download the executable from the project release or build it from source. Keep the executable and its required files together in the same directory:
 
-[VT - exe from release (you can compare hash)](https://www.virustotal.com/gui/file/6088ea757fe0bcbf4ee2b718a11f7ccddaa80dfef7ac39e90fa8a2376e94fa3d?nocache=1)
+| File or folder | Purpose |
+| --- | --- |
+| `offsets.json` | CS2 offsets data |
+| `client_dll.json` | Client DLL schema data |
+| `config` | Saved application configurations |
+| `FTD3XX.dll` | FTDI device runtime |
+| `leechcore.dll` | LeechCore runtime |
+| `vmm.dll` | MemProcFS VMM runtime |
 
+The JSON data files are available from [cs2-dumper](https://github.com/a2x/cs2-dumper/tree/main/output). Make sure the DLL files required by your DMA setup are also present beside the executable.
 
-## 🔨 Building
+[Check the published executable on VirusTotal](https://www.virustotal.com/gui/file/27bb987a9db9f6abdd05cd4e7d164074e1d4985936a1960ee8b6bcbe10cb3382?nocache=1) (compare the file hash when verifying a download).
 
-```bash
-  git clone https://github.com/IvanAcoola/CS2-DMA-Software.git
-```
+## Building from source
 
-Open the project (slnx file) with visual studio (builded with VS2026). 
-Ready-to-build on Release.
+1. Clone the repository:
 
-## 📄 Configuration
+   ```bash
+   git clone https://github.com/IvanAcoola/CS2-DMA-Software.git
+   ```
 
-Example for net kmbox
+2. Open `dma.slnx` in Visual Studio 2026.
+3. Select the `Release | x64` configuration and build the solution.
+
+The project is configured for C++17 and is ready to build with the listed configuration.
+
+## Configuration
+
+Create `config.json` beside the executable. Choose a device type and provide the fields required for that type.
+
+**KmBox Net example**
+
 ```json
 {
-    "type": "net", 
-    "en": "en",
-    "ip": "192.168.2.198",
-    "port": 12345,
-    "uuid": "0000000"
+  "type": "net",
+  "en": "en",
+  "ip": "192.168.2.198",
+  "port": 12345,
+  "uuid": "0000000"
 }
 ```
-Example for BPro
+
+**KmBox BPro example**
+
 ```json
 {
-   "type":"b",
-   "en": "en"
+  "type": "b",
+  "en": "en"
 }
 ```
 
-Possible values for: 
-* "en" - en / ch (English, Chinese)
-* "type" - net / net+ (encrypted net-kmbox) / b (its BPro) / none (to use without kmbox)
-    
-## 🤖 Features
+| Key | Values | Description |
+| --- | --- | --- |
+| `en` | `en`, `ch` | Interface language: English or Chinese |
+| `type` | `net`, `net+`, `b`, `none` | Device type; `none` runs without a KmBox |
+| `ip` | IP address | KmBox Net address; used with `net` or `net+` |
+| `port` | Integer | KmBox Net port; used with `net` or `net+` |
+| `uuid` | String | KmBox Net device UUID; used with `net` or `net+` |
 
-- **Visuals**
-* ESP: Box, health bar, weapon, distance, name
-* Eye ray
-* Bones
-* Lines to enemy
-- **AimBot**
-* Hotkey, Aimfov, Visual Check, Smooth, IgnoreOnShoot
-* AutoShot
-* Different settings for each weapon-type (rifles, pistols, snipers, shotguns, other). FOV & Smooth & AimTarget (bone) 
-- **Radar**
-* Size (small, big), map auto-selection
-- **TriggerBot**
-* Hotkey, mode (always, onkey), delay
-- **Utilities**
-* Team Check
-- **Configs**
-* Create, Save, Load, Delete
-- **Languages**
-* English 🇺🇸 & Chinese 🇨🇳 supported
+## Features
 
-## Screenshots
+- **Visuals:** boxes, health bars, weapon names, distance, player names, eye rays, bones, and lines to players
+- **AimBot:** hotkey, FOV, visibility check, smoothing, ignore-on-shot, auto-shot, and per-weapon-type FOV, smoothing, and target-bone settings
+- **Radar:** small and large sizes with automatic map selection
+- **TriggerBot:** hotkey, always-on or hold-key mode, and delay
+- **Utilities:** team check
+- **Configurations:** create, save, load, and delete configuration files
+- **Languages:** English and Chinese
 
-![](https://i.ibb.co/fdftpD9R/photo-5318998954227732201-w.jpg)
+## Screenshot
 
+![Application screenshot](https://i.ibb.co/VWYVD6qn/Screenshot-1.png)
 
-## ❔ FAQ
+## FAQ
 
-#### How to open & hide menu?
+### How do I open or hide the menu?
 
-F8 on your main keyboard. All binds works only on main computer.
+Press `F8` on the main computer keyboard. Key bindings work on the main computer.
 
-#### vmm.dll not found...
+### `vmm.dll` not found
 
-Check one more time installation guide. Do not forget to put needed dlls to same folder as .exe.
+Check the installation files and make sure the required DLL files are in the same directory as the executable.
 
-#### How can I support the project or say "thank you" to author?
+### How can I contact or support the author?
 
-Contact me on telegram
+Use the Telegram link in the [Contacts](#contacts) section.
 
+## Contacts
 
+- [Telegram](https://t.me/cherepoveciv) — support in English, Russian, and Hebrew
+- [GitHub](https://github.com/IvanAcoola)
 
-## ✉️ Contacts
+## Credits
 
- - [Telegram](https://t.me/cherepoveciv) - support on 🇺🇸 🇷🇺 🇮🇱
- - [GitHub](https://github.com/IvanAcoola)
+- [CS2_DMA_Extrnal](https://github.com/Mzzzj/CS2_DMA_Extrnal)
+- [KmBoxNet](https://github.com/TKazer/KmBoxNetManager)
+- [KmBoxB](https://github.com/sys-1337/kmbox-communication)
 
+## License
 
-## 🤝 Credits
-
-- [@CS2_DMA_Extrnal](https://github.com/Mzzzj/CS2_DMA_Extrnal)
-- [@KmBoxNet](https://github.com/TKazer/KmBoxNetManager)
-- [@KmBoxB](https://github.com/sys-1337/kmbox-communication)
-
+This project is distributed under the MIT License. See [LICENSE](LICENSE) for details.

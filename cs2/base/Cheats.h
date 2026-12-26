@@ -6,6 +6,7 @@
 #include "AimBot.hpp"
 #include "../radar/Radar.h"
 #include "TriggerBot.h"
+#include <mutex>
 
 
 namespace Cheats
@@ -16,6 +17,13 @@ namespace Cheats
 	inline CEntity LocalEntityPlayer;
 
 	inline std::vector<CEntity> EntityList;
+	inline std::mutex EntityListMutex;
+
+	inline std::vector<CEntity> GetEntityListSnapshot()
+	{
+		std::lock_guard<std::mutex> lock(EntityListMutex);
+		return EntityList;
+	}
 
 	inline char mapname[32];
 }

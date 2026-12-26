@@ -1,9 +1,8 @@
 #include "CheatsThread.h"
 
 #include <winnt.h>
-
+#include <array>
 #include <thread>
-
 
 using namespace Cheats;
 
@@ -14,8 +13,10 @@ VOID UpdateMatrix()
 	{
 		Sleep(1);
 
-		if (!ProcessMgr.ReadMemory(gGame.GetMatrixAddress(), gGame.View.Matrix, 64))
+		float matrix[4][4]{};
+		if (!ProcessMgr.ReadMemory(gGame.GetMatrixAddress(), matrix, sizeof(matrix)))
 			return;
+		gGame.View.SetMatrix(matrix);
 	}
 }
 
@@ -44,47 +45,36 @@ VOID LoadLocalEntity()
 		}
 	}
 }
-std::vector<CEntity> TempEntityList;
-
-bool isSameCEntity(std::vector<CEntity>list1, std::vector<CEntity>list2) {
-	bool isSame = true;
-	if (list1.size() != list2.size()) {
-		isSame = false;
-	}
-	return isSame;
-}
-
-VOID UpdatePlayer(int index) {
+bool UpdatePlayer(int index, CEntity& Entity) {
 	try {
-		CEntity Entity;
 		DWORD64 EntityAddress = 0;
 
 		if (!ProcessMgr.ReadMemory<DWORD64>(gGame.GetEntityListEntry() + (index + 1) * 0x70, EntityAddress))
-			return;
+			return false;
 
 
 		if (EntityAddress == LocalEntityPlayer.Controller.Address)
 		{
 			LocalEntityPlayer.LocalPlayerControllerIndex = index;
-			return;
+			return false;
 		}
 
 
 		if (!Entity.UpdateController(EntityAddress))
-			return;
+			return false;
 
 		if (!Entity.UpdatePawn(Entity.Pawn.Address))
-			return;
+			return false;
 
 		if (!Entity.IsAlive())
-			return;
+			return false;
 
-		TempEntityList.push_back(Entity);
+		return true;
 	}
 	catch (const std::exception& ex) {
 		//std::cout << "Catched exception while get player: " << ex.what() << std::endl;
 	}
-
+	return false;
 }
 VOID LoadEntity()
 {
@@ -92,24 +82,34 @@ VOID LoadEntity()
 	{
 		try {
 			if (LocalEntityPlayer.Controller.Address == 0) {
+				Sleep(1);
 				continue;
 			}
 
-			std::vector<std::thread> threads;
-			TempEntityList.clear();
-			for (int i = 0; i < 64; i++)
-			{
-				threads.push_back(std::thread(UpdatePlayer, i));
+			std::array<CEntity, 64> candidates{};
+			std::array<bool, 64> isValid{};
+			constexpr int workerCount = 8;
+			std::array<std::thread, workerCount> workers;
+			for (int worker = 0; worker < workerCount; ++worker) {
+				workers[worker] = std::thread([worker, &candidates, &isValid]() {
+					for (int index = worker; index < static_cast<int>(candidates.size()); index += workerCount)
+						isValid[index] = UpdatePlayer(index, candidates[index]);
+				});
 			}
-			for (auto& t : threads) {
-				if (t.joinable()) {
-					t.join();
-				}
-			}
-			threads.clear();
+			for (auto& worker : workers)
+				worker.join();
 
-			if (!isSameCEntity(EntityList, TempEntityList)) {
-				EntityList = TempEntityList;
+			std::vector<CEntity> updatedEntityList;
+			updatedEntityList.reserve(64);
+			for (size_t i = 0; i < candidates.size(); ++i)
+				if (isValid[i])
+					updatedEntityList.push_back(std::move(candidates[i]));
+
+			// Publish every completed snapshot: player identities can change while
+			// the number of active players stays the same.
+			{
+				std::lock_guard<std::mutex> lock(EntityListMutex);
+				EntityList = std::move(updatedEntityList);
 			}
 		}
 		catch (const std::exception& ex) {
@@ -196,6 +196,7 @@ VOID ScatterReadThreads()
 	{
 		try {
 			Sleep(1);
+			std::lock_guard<std::mutex> lock(EntityListMutex);
 
 			VMMDLL_SCATTER_HANDLE handle = ProcessMgr.CreateScatterHandle();
 
@@ -209,18 +210,8 @@ VOID ScatterReadThreads()
 			}
 			ProcessMgr.ExecuteReadScatter(handle);
 
-
-			std::vector<std::thread> threads;
 			for (int i = 0; i < EntityList.size(); i++)
-			{
-				threads.push_back(std::thread(UpdateVlue, i));
-			}
-			for (auto& t : threads) {
-				if (t.joinable()) {
-					t.join();
-				}
-			}
-			threads.clear();
+				UpdateVlue(i);
 		}
 		catch (const std::exception& ex) {
 			//std::cout << "5: " << ex.what() << std::endl;
@@ -240,19 +231,11 @@ VOID UpdateWeaponNameThreads()
 	{
 		try {
 			Sleep(100);
-
-			std::vector<std::thread> threads;
+			std::lock_guard<std::mutex> lock(EntityListMutex);
 			for (int i = 0; i < EntityList.size(); i++)
 			{
-				if (EntityList.size() <= i) return;
-				threads.push_back(std::thread(UpdateWeaponName, i));
+				UpdateWeaponName(i);
 			}
-			for (auto& t : threads) {
-				if (t.joinable()) {
-					t.join();
-				}
-			}
-			threads.clear();
 		}
 		catch (const std::exception& ex) {
 			//std::cout << "6: " << ex.what() << std::endl;

@@ -14,55 +14,67 @@ void setStyles() {
 
 	ImGuiStyle* style = &ImGui::GetStyle();
 
-	style->WindowPadding = ImVec2(15, 15);
-	style->WindowRounding = 5.0f;
-	style->FramePadding = ImVec2(5, 5);
-	style->FrameRounding = 4.0f;
-	style->ItemSpacing = ImVec2(12, 8);
+	style->WindowPadding = ImVec2(0, 0);
+	style->WindowRounding = 12.0f;
+	style->ChildRounding = 9.0f;
+	style->FramePadding = ImVec2(10, 8);
+	style->FrameRounding = 6.0f;
+	style->ItemSpacing = ImVec2(10, 9);
 	style->ItemInnerSpacing = ImVec2(8, 6);
-	style->IndentSpacing = 25.0f;
-	style->ScrollbarSize = 15.0f;
-	style->ScrollbarRounding = 9.0f;
-	style->GrabMinSize = 5.0f;
-	style->GrabRounding = 3.0f;
+	style->IndentSpacing = 22.0f;
+	style->ScrollbarSize = 9.0f;
+	style->ScrollbarRounding = 8.0f;
+	style->GrabMinSize = 8.0f;
+	style->GrabRounding = 6.0f;
+	style->WindowBorderSize = 1.0f;
+	style->ChildBorderSize = 1.0f;
+	style->FrameBorderSize = 0.0f;
 
-	style->Colors[ImGuiCol_Text] = ImVec4(0.80f, 0.80f, 0.83f, 1.00f);
-	style->Colors[ImGuiCol_TextDisabled] = ImVec4(0.24f, 0.23f, 0.29f, 1.00f);
-	style->Colors[ImGuiCol_WindowBg] = ImVec4(0.08f, 0.07f, 0.09f, 1.00f);
-	style->Colors[ImGuiCol_PopupBg] = ImVec4(0.07f, 0.07f, 0.09f, 1.00f);
-	style->Colors[ImGuiCol_Border] = ImVec4(0.8f, 0.11f, 0.82f, 0.40f);
-	style->Colors[ImGuiCol_BorderShadow] = ImVec4(0.92f, 0.91f, 0.88f, 0.00f);
-	style->Colors[ImGuiCol_FrameBg] = ImVec4(0.10f, 0.09f, 0.12f, 1.00f);
-	style->Colors[ImGuiCol_FrameBgHovered] = ImVec4(0.24f, 0.23f, 0.29f, 1.00f);
-	style->Colors[ImGuiCol_FrameBgActive] = ImVec4(0.56f, 0.56f, 0.58f, 1.00f);
-	style->Colors[ImGuiCol_TitleBg] = ImVec4(0.10f, 0.09f, 0.12f, 1.00f);
-	style->Colors[ImGuiCol_TitleBgCollapsed] = ImVec4(1.00f, 0.98f, 0.95f, 0.75f);
-	style->Colors[ImGuiCol_TitleBgActive] = ImVec4(0.07f, 0.07f, 0.09f, 1.00f);
-	style->Colors[ImGuiCol_MenuBarBg] = ImVec4(0.10f, 0.09f, 0.12f, 1.00f);
-	style->Colors[ImGuiCol_ScrollbarBg] = ImVec4(0.10f, 0.09f, 0.12f, 1.00f);
-	style->Colors[ImGuiCol_ScrollbarGrab] = ImVec4(0.80f, 0.80f, 0.83f, 0.31f);
-	style->Colors[ImGuiCol_ScrollbarGrabHovered] = ImVec4(0.56f, 0.56f, 0.58f, 1.00f);
-	style->Colors[ImGuiCol_ScrollbarGrabActive] = ImVec4(0.06f, 0.05f, 0.07f, 1.00f);
-	style->Colors[ImGuiCol_CheckMark] = ImVec4(0.80f, 0.80f, 0.83f, 0.31f);
-	style->Colors[ImGuiCol_SliderGrab] = ImVec4(0.80f, 0.80f, 0.83f, 0.31f);
-	style->Colors[ImGuiCol_SliderGrabActive] = ImVec4(0.06f, 0.05f, 0.07f, 1.00f);
-	style->Colors[ImGuiCol_Button] = ImVec4(0.10f, 0.09f, 0.12f, 1.00f);
-	style->Colors[ImGuiCol_ButtonHovered] = ImVec4(0.24f, 0.23f, 0.29f, 1.00f);
-	style->Colors[ImGuiCol_Tab] = ImVec4(0.10f, 0.09f, 0.12f, 1.00f);
-	style->Colors[ImGuiCol_TabHovered] = ImVec4(0.10f, 0.10f, 0.12f, 1.00f);
-	style->Colors[ImGuiCol_TabActive] = ImVec4(0.10f, 0.11f, 0.12f, 1.00f);
-	style->Colors[ImGuiCol_ButtonActive] = ImVec4(0.56f, 0.56f, 0.58f, 1.00f);
-	style->Colors[ImGuiCol_Header] = ImVec4(0.10f, 0.09f, 0.12f, 1.00f);
-	style->Colors[ImGuiCol_HeaderHovered] = ImVec4(0.56f, 0.56f, 0.58f, 1.00f);
-	style->Colors[ImGuiCol_HeaderActive] = ImVec4(0.06f, 0.05f, 0.07f, 1.00f);
-	style->Colors[ImGuiCol_ResizeGrip] = ImVec4(0.00f, 0.00f, 0.00f, 0.00f);
-	style->Colors[ImGuiCol_ResizeGripHovered] = ImVec4(0.56f, 0.56f, 0.58f, 1.00f);
-	style->Colors[ImGuiCol_ResizeGripActive] = ImVec4(0.06f, 0.05f, 0.07f, 1.00f);
-	style->Colors[ImGuiCol_PlotLines] = ImVec4(0.40f, 0.39f, 0.38f, 0.63f);
-	style->Colors[ImGuiCol_PlotLinesHovered] = ImVec4(0.25f, 1.00f, 0.00f, 1.00f);
-	style->Colors[ImGuiCol_PlotHistogram] = ImVec4(0.40f, 0.39f, 0.38f, 0.63f);
-	style->Colors[ImGuiCol_PlotHistogramHovered] = ImVec4(0.25f, 1.00f, 0.00f, 1.00f);
-	style->Colors[ImGuiCol_TextSelectedBg] = ImVec4(0.25f, 1.00f, 0.00f, 0.43f);
+	const ImVec4 bg = ImVec4(0.035f, 0.047f, 0.067f, 1.00f);
+	const ImVec4 panel = ImVec4(0.055f, 0.071f, 0.096f, 1.00f);
+	const ImVec4 control = ImVec4(0.085f, 0.106f, 0.137f, 1.00f);
+	const ImVec4 accent = ImVec4(0.20f, 0.72f, 0.88f, 1.00f);
+	style->Colors[ImGuiCol_Text] = ImVec4(0.88f, 0.92f, 0.96f, 1.00f);
+	style->Colors[ImGuiCol_TextDisabled] = ImVec4(0.40f, 0.47f, 0.55f, 1.00f);
+	style->Colors[ImGuiCol_WindowBg] = bg;
+	style->Colors[ImGuiCol_ChildBg] = panel;
+	style->Colors[ImGuiCol_PopupBg] = ImVec4(0.06f, 0.08f, 0.11f, 0.98f);
+	style->Colors[ImGuiCol_Border] = ImVec4(0.23f, 0.30f, 0.38f, 0.45f);
+	style->Colors[ImGuiCol_BorderShadow] = ImVec4(0, 0, 0, 0);
+	style->Colors[ImGuiCol_FrameBg] = control;
+	style->Colors[ImGuiCol_FrameBgHovered] = ImVec4(0.12f, 0.16f, 0.21f, 1.00f);
+	style->Colors[ImGuiCol_FrameBgActive] = ImVec4(0.13f, 0.22f, 0.28f, 1.00f);
+	style->Colors[ImGuiCol_TitleBg] = bg;
+	style->Colors[ImGuiCol_TitleBgCollapsed] = bg;
+	style->Colors[ImGuiCol_TitleBgActive] = bg;
+	style->Colors[ImGuiCol_MenuBarBg] = panel;
+	style->Colors[ImGuiCol_ScrollbarBg] = bg;
+	style->Colors[ImGuiCol_ScrollbarGrab] = ImVec4(0.20f, 0.27f, 0.34f, 1.00f);
+	style->Colors[ImGuiCol_ScrollbarGrabHovered] = ImVec4(0.29f, 0.41f, 0.49f, 1.00f);
+	style->Colors[ImGuiCol_ScrollbarGrabActive] = accent;
+	style->Colors[ImGuiCol_CheckMark] = accent;
+	style->Colors[ImGuiCol_SliderGrab] = ImVec4(0.12f, 0.55f, 0.70f, 1.00f);
+	style->Colors[ImGuiCol_SliderGrabActive] = accent;
+	style->Colors[ImGuiCol_Button] = control;
+	style->Colors[ImGuiCol_ButtonHovered] = ImVec4(0.12f, 0.18f, 0.23f, 1.00f);
+	style->Colors[ImGuiCol_ButtonActive] = ImVec4(0.10f, 0.34f, 0.43f, 1.00f);
+	style->Colors[ImGuiCol_Header] = ImVec4(0.09f, 0.17f, 0.21f, 1.00f);
+	style->Colors[ImGuiCol_HeaderHovered] = ImVec4(0.11f, 0.28f, 0.35f, 1.00f);
+	style->Colors[ImGuiCol_HeaderActive] = ImVec4(0.13f, 0.40f, 0.50f, 1.00f);
+	style->Colors[ImGuiCol_Separator] = ImVec4(0.20f, 0.27f, 0.34f, 0.65f);
+	style->Colors[ImGuiCol_SeparatorHovered] = accent;
+	style->Colors[ImGuiCol_SeparatorActive] = accent;
+	style->Colors[ImGuiCol_ResizeGrip] = ImVec4(0.20f, 0.72f, 0.88f, 0.20f);
+	style->Colors[ImGuiCol_ResizeGripHovered] = ImVec4(0.20f, 0.72f, 0.88f, 0.65f);
+	style->Colors[ImGuiCol_ResizeGripActive] = accent;
+	style->Colors[ImGuiCol_Tab] = control;
+	style->Colors[ImGuiCol_TabHovered] = ImVec4(0.12f, 0.28f, 0.35f, 1.00f);
+	style->Colors[ImGuiCol_TabActive] = ImVec4(0.10f, 0.21f, 0.27f, 1.00f);
+	style->Colors[ImGuiCol_PlotLines] = accent;
+	style->Colors[ImGuiCol_PlotLinesHovered] = ImVec4(0.40f, 0.90f, 1.00f, 1.00f);
+	style->Colors[ImGuiCol_PlotHistogram] = ImVec4(0.12f, 0.55f, 0.70f, 1.00f);
+	style->Colors[ImGuiCol_PlotHistogramHovered] = accent;
+	style->Colors[ImGuiCol_TextSelectedBg] = ImVec4(0.20f, 0.72f, 0.88f, 0.35f);
 
 	if (MenuConfig::MaxFrameRate) Gui.delayticks = (1000000 / MenuConfig::MaxFrameRate) - 5000;
 	else Gui.delayticks = 0;
@@ -71,7 +83,7 @@ void setStyles() {
 void Cheats::Menu()
 {
 	//ImGui::ShowMetricsWindow();
-	static int active_tab = 0;
+	static int active_tab = KmBox::type == "None" ? 2 : 0;
 
 	static int active_sub_tab = 0;
 
@@ -85,61 +97,79 @@ void Cheats::Menu()
 
 	ImGui::GetIO().Fonts->Fonts[0];
 
-	ImGui::Begin("CS 2 / DMA", nullptr, ImGuiWindowFlags_NoDecoration);
-	ImGui::SetWindowSize({ globalVars::windowx, globalVars::windowy });
+	ImGui::SetNextWindowSize({ globalVars::windowx, globalVars::windowy }, ImGuiCond_Always);
+	ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Once, ImVec2(0.5f, 0.5f));
+	ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(8, 8));
+	ImGui::Begin("CS 2 / DMA", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoSavedSettings);
 	{
-		ImGui::BeginChild("Container##1", ImVec2((globalVars::windowx) / 10 * 2.3, globalVars::windowy - 30), true);
+		const float sidebarWidth = 184.0f;
+		ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(14, 12));
+		ImGui::BeginChild("Sidebar", ImVec2(sidebarWidth, globalVars::windowy - 16.0f), true, ImGuiWindowFlags_NoScrollbar);
 		{
-			static float subblockw = 2.0;
+			ImGui::SetCursorPos(ImVec2(18, 19));
+			ImGui::GetWindowDrawList()->AddCircleFilled(ImVec2(ImGui::GetWindowPos().x + 27, ImGui::GetWindowPos().y + 30), 8.0f, IM_COL32(51, 184, 221, 255));
+			ImGui::GetWindowDrawList()->AddText(ImVec2(ImGui::GetWindowPos().x + 45, ImGui::GetWindowPos().y + 17), IM_COL32(235, 243, 250, 255), "CS2 - IvanAcoola");
+			ImGui::GetWindowDrawList()->AddText(ImVec2(ImGui::GetWindowPos().x + 45, ImGui::GetWindowPos().y + 36), IM_COL32(113, 132, 150, 255), "DMA  /  OVERLAY");
+			ImGui::SetCursorPosY(72);
+			ImGui::Separator();
+			ImGui::Dummy(ImVec2(1, 8));
 
-			ImGui::BeginChild("Logo", ImVec2((globalVars::windowx) / 10 * subblockw, 50), false);
-			{
-				ImGui::PushFont(Gui.iconFont);
-				ImGui::GetWindowDrawList()->AddText(ImVec2(ImGui::GetWindowPos().x + 10, ImGui::GetWindowPos().y + 10), ImColor(255, 255, 255), "github.com/IvanAcoola");
-				ImGui::PopFont();
-				ImGui::GetWindowDrawList()->AddText(ImVec2(ImGui::GetWindowPos().x + 10, ImGui::GetWindowPos().y + 25), ImColor(255, 255, 255), "free to use");
-			}
-			ImGui::EndChild();
-			ImGui::BeginChild("ButtonBlock", ImVec2((globalVars::windowx) / 10 * subblockw, 313), false);
-			{
-				ImGui::Separator();
-
-				ImGui::SetCursorPosY(ImGui::GetCursorPosY() + 40);
-
-				if (KmBox::type != "None" && ImGui::Button(lang.tab_aimbot.c_str(), ImVec2((globalVars::windowx) / 10 * subblockw - 10, 30))) active_tab = 0;
-				if (KmBox::type != "None" && ImGui::Button(lang.tab_trigger.c_str(), ImVec2((globalVars::windowx) / 10 * subblockw - 10, 30))) active_tab = 1;
-				if (ImGui::Button(lang.tab_visuals.c_str(), ImVec2((globalVars::windowx) / 10 * subblockw - 10, 30))) active_tab = 2;
-				if (ImGui::Button(lang.tab_radar.c_str(), ImVec2((globalVars::windowx) / 10 * subblockw - 10, 30))) active_tab = 3;
-				if (ImGui::Button(lang.tab_settings.c_str(), ImVec2((globalVars::windowx) / 10 * subblockw - 10, 30))) active_tab = 4;
-				if (ImGui::Button(lang.tab_config.c_str(), ImVec2((globalVars::windowx) / 10 * subblockw - 10, 30))) active_tab = 5;
-			}
-			ImGui::EndChild();
-			ImGui::BeginChild("Language Block", ImVec2((globalVars::windowx) / 10 * subblockw, 60), false);
-			{
-				ImGui::SetCursorPosX(ImGui::GetCursorPosX() + 20);
-
-				if (ImGui::Combo("##", &MenuConfig::SelectedLanguage, lang.utilities_langselect, IM_ARRAYSIZE(lang.utilities_langselect)))
-				{
-					switch (MenuConfig::SelectedLanguage)
-					{
-					case 0:
-						lang.english();
-						break;
-					case 1:
-						lang.chineese();
-						break;
-					default:
-						break;
-					}
+			auto navItem = [&](const char* label, int tab) {
+				const bool selected = active_tab == tab;
+				ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, 7.0f);
+				ImGui::PushStyleColor(ImGuiCol_Button, selected ? ImVec4(0.09f, 0.26f, 0.32f, 1.0f) : ImVec4(0, 0, 0, 0));
+				ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.10f, 0.18f, 0.23f, 1.0f));
+				ImGui::PushStyleColor(ImGuiCol_Text, selected ? ImVec4(0.45f, 0.87f, 0.97f, 1.0f) : ImVec4(0.68f, 0.74f, 0.81f, 1.0f));
+				if (ImGui::Button(label, ImVec2(-12, 38))) active_tab = tab;
+				if (selected) {
+					const ImVec2 min = ImGui::GetItemRectMin();
+					const ImVec2 max = ImGui::GetItemRectMax();
+					ImGui::GetWindowDrawList()->AddRectFilled(ImVec2(min.x, min.y + 7), ImVec2(min.x + 3, max.y - 7), IM_COL32(51, 184, 221, 255), 2.0f);
 				}
+				ImGui::PopStyleColor(3);
+				ImGui::PopStyleVar();
+			};
+
+			if (KmBox::type != "None") {
+				navItem(lang.tab_aimbot.c_str(), 0);
+				navItem(lang.tab_trigger.c_str(), 1);
 			}
-			ImGui::EndChild();
+			navItem(lang.tab_visuals.c_str(), 2);
+			navItem(lang.tab_radar.c_str(), 3);
+			navItem(lang.tab_settings.c_str(), 4);
+			navItem(lang.tab_config.c_str(), 5);
+
+			ImGui::SetCursorPosY(globalVars::windowy - 108);
+			ImGui::Separator();
+			ImGui::Dummy(ImVec2(1, 5));
+			ImGui::SetCursorPosX(14);
+			ImGui::TextDisabled("INTERFACE LANGUAGE");
+			ImGui::SetCursorPosX(14);
+			ImGui::SetNextItemWidth(sidebarWidth - 54.0f);
+			if (ImGui::Combo("##language", &MenuConfig::SelectedLanguage, lang.utilities_langselect, IM_ARRAYSIZE(lang.utilities_langselect))) {
+				if (MenuConfig::SelectedLanguage == 0) lang.english();
+				else if (MenuConfig::SelectedLanguage == 1) lang.chineese();
+			}
 
 		}
 		ImGui::EndChild();
+		ImGui::PopStyleVar();
 		ImGui::SameLine();
-		ImGui::BeginChild("Container##2", ImVec2((globalVars::windowx) / 10 * 7.2, globalVars::windowy - 30), true);
+		const float contentWidth = globalVars::windowx - sidebarWidth - ImGui::GetStyle().ItemSpacing.x - 16.0f;
+		ImGui::BeginChild("Content", ImVec2(contentWidth, globalVars::windowy - 16.0f), true);
 		{
+			const char* pageTitle = active_tab == 0 ? lang.tab_aimbot.c_str() : active_tab == 1 ? lang.tab_trigger.c_str() : active_tab == 2 ? lang.tab_visuals.c_str() : active_tab == 3 ? lang.tab_radar.c_str() : active_tab == 4 ? lang.tab_settings.c_str() : lang.tab_config.c_str();
+			ImGui::SetCursorPos(ImVec2(22, 16));
+			ImGui::TextDisabled("CONTROL PANEL  /  CS2");
+			ImGui::SetCursorPos(ImVec2(22, 33));
+			ImGui::Text("%s", pageTitle);
+			ImGui::SameLine(contentWidth - 155.0f);
+			ImGui::TextColored(ImVec4(0.35f, 0.83f, 0.91f, 1.0f), "%s", KmBox::type == "None" ? "READY" : "DEVICE CONNECTED");
+			ImGui::SetCursorPosY(68);
+			ImGui::Separator();
+			ImGui::SetCursorPosY(82);
+			ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(20, 14));
+			ImGui::BeginChild("PageBody", ImVec2(0, 0), false);
 			if (active_tab == 0) { // Aimbot
 				Gui.MyCheckBox(lang.aimbot_enable.c_str(), &MenuConfig::AimBot);
 			
@@ -185,8 +215,10 @@ void Cheats::Menu()
 					SmoothMin = 1.2f; SmoothMax = 10.f;
 
 					if (active_sub_tab == 0) { // rifles
+						ImGui::SetNextItemWidth(280.0f);
 						Gui.SliderScalarEx1(lang.aimbot_fov.c_str(), ImGuiDataType_Float, &AimControl::AimFovRifles, &FovMin, &FovMax, "%.1f", ImGuiSliderFlags_None);
 
+						ImGui::SetNextItemWidth(280.0f);
 						Gui.SliderScalarEx1(lang.aimbot_smooth.c_str(), ImGuiDataType_Float, &AimControl::SmoothRifles, &SmoothMin, &SmoothMax, "%.1f", ImGuiSliderFlags_None);
 
 						if (ImGui::Combo(lang.aimbot_posrifles.c_str(), &MenuConfig::AimPositionRifles, lang.aimbot_posselect, IM_ARRAYSIZE(lang.aimbot_posselect)))
@@ -208,8 +240,10 @@ void Cheats::Menu()
 						}
 					}
 					else if (active_sub_tab == 1) { // pistols
+						ImGui::SetNextItemWidth(280.0f);
 						Gui.SliderScalarEx1(lang.aimbot_fov.c_str(), ImGuiDataType_Float, &AimControl::AimFovPistols, &FovMin, &FovMax, "%.1f", ImGuiSliderFlags_None);
 
+						ImGui::SetNextItemWidth(280.0f);
 						Gui.SliderScalarEx1(lang.aimbot_smooth.c_str(), ImGuiDataType_Float, &AimControl::SmoothPistols, &SmoothMin, &SmoothMax, "%.1f", ImGuiSliderFlags_None);
 
 						if (ImGui::Combo(lang.aimbot_pospis.c_str(), &MenuConfig::AimPositionPistol, lang.aimbot_posselect, IM_ARRAYSIZE(lang.aimbot_posselect)))
@@ -231,8 +265,10 @@ void Cheats::Menu()
 						}
 					}
 					else if (active_sub_tab == 2) { // snipers
+						ImGui::SetNextItemWidth(280.0f);
 						Gui.SliderScalarEx1(lang.aimbot_fov.c_str(), ImGuiDataType_Float, &AimControl::AimFovSnipers, &FovMin, &FovMax, "%.1f", ImGuiSliderFlags_None);
 
+						ImGui::SetNextItemWidth(280.0f);
 						Gui.SliderScalarEx1(lang.aimbot_smooth.c_str(), ImGuiDataType_Float, &AimControl::SmoothSnipers, &SmoothMin, &SmoothMax, "%.1f", ImGuiSliderFlags_None);
 
 
@@ -255,8 +291,10 @@ void Cheats::Menu()
 						}
 					}
 					else if (active_sub_tab == 3) { // shotguns
+						ImGui::SetNextItemWidth(280.0f);
 						Gui.SliderScalarEx1(lang.aimbot_fov.c_str(), ImGuiDataType_Float, &AimControl::AimFovShotguns, &FovMin, &FovMax, "%.1f", ImGuiSliderFlags_None);
 
+						ImGui::SetNextItemWidth(280.0f);
 						Gui.SliderScalarEx1(lang.aimbot_smooth.c_str(), ImGuiDataType_Float, &AimControl::SmoothShotguns, &SmoothMin, &SmoothMax, "%.1f", ImGuiSliderFlags_None);
 
 
@@ -279,8 +317,10 @@ void Cheats::Menu()
 						}
 					}
 					else if (active_sub_tab == 4) { // other
+						ImGui::SetNextItemWidth(280.0f);
 						Gui.SliderScalarEx1(lang.aimbot_fov.c_str(), ImGuiDataType_Float, &AimControl::AimFov, &FovMin, &FovMax, "%.1f", ImGuiSliderFlags_None);
 
+						ImGui::SetNextItemWidth(280.0f);
 						Gui.SliderScalarEx1(lang.aimbot_smooth.c_str(), ImGuiDataType_Float, &AimControl::Smooth, &SmoothMin, &SmoothMax, "%.1f", ImGuiSliderFlags_None);
 						if (ImGui::Combo(lang.aimbot_posdef.c_str(), &MenuConfig::AimPosition, lang.aimbot_posselect, IM_ARRAYSIZE(lang.aimbot_posselect)))
 						{
@@ -308,6 +348,7 @@ void Cheats::Menu()
 				Gui.MyCheckBox(lang.trigger_enable.c_str(), &MenuConfig::TriggerBot);
 				if (MenuConfig::TriggerBot) {
 					DWORD TriggerDelayMin = 0, TriggerDelayMax = 250;
+					ImGui::SetNextItemWidth(280.0f);
 					Gui.SliderScalarEx1(lang.trigger_delay.c_str(), ImGuiDataType_U32, &TriggerBot::TriggerDelay, &TriggerDelayMin, &TriggerDelayMax, "%d", ImGuiSliderFlags_None);
 					if (ImGui::Combo(lang.trigger_hotkey.c_str(), &MenuConfig::TriggerHotKey, lang.trigger_hotkeyselect, IM_ARRAYSIZE(lang.trigger_hotkeyselect)))
 					{
@@ -400,8 +441,11 @@ void Cheats::Menu()
 			else if (active_tab == 5) { // Config
 				ConfigMenu::RenderConfigMenu();
 			}
+			ImGui::EndChild();
+			ImGui::PopStyleVar();
 		}
 		ImGui::EndChild();
 	}
 	ImGui::End();
+	ImGui::PopStyleVar();
 }
